@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOOD Store</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+body{
+margin:0;
+font-family: 'Segoe UI';
+background:#f7f9f8;
+color:#222;
+}
+
+/* Header */
+header{
+display:flex;
+justify-content:space-between;
+padding:20px 40px;
+background: rgba(253, 247, 247, 0.6);
+backdrop-filter: blur(10px);
+box-shadow:0 2px 10px rgba(0,0,0,0.05);
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+color:#000000;
+font-weight:bold;
+font-size:24px;
+}
+
+nav a{
+margin:0 10px;
+text-decoration:none;
+color:#000000;
+transition:.3s;
+opacity: 2;
+}
+
+nav a:hover{
+color:#32704c;
+}
+
+/* Hero */
+.hero{
+height:80vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:linear-gradient(120deg,#e8f8f3,#ffffff);
+}
+
+.hero h1{
+font-size:48px;
+}
+
+.hero p{
+color:#555;
+}
+
+/* Sections */
+section{
+padding:60px 40px;
+}
+
+/* Products */
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+border-radius:12px;
+padding:15px;
+box-shadow:0 4px 15px rgba(0,0,0,0.05);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card img{
+width:100%;
+border-radius:10px;
+}
+
+.card h3{
+margin:10px 0;
+}
+
+.card button{
+align-items: center;
+background:#2ecc71;
+border:none;
+padding:10px;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+.card button:hover{
+background:#104626;
+}
+
+/* Info */
+.info{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.box{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 3px 10px rgba(0,0,0,0.05);
+}
+
+/* Team */
+.team{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+text-align:center;
+}
+
+.member{
+background:white;
+padding:20px;
+border-radius:10px;
+}
+
+/* Contact */
+form{
+max-width:400px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+input,textarea{
+padding:10px;
+border:1px solid #ddd;
+border-radius:6px;
+}
+
+button.submit{
+background:#2ecc71;
+border:none;
+padding:10px;
+color:white;
+cursor:pointer;
+}
+
+/* Social */
+.social{
+text-align:center;
+margin-top:20px;
+}
+
+.social a{
+margin:10px;
+font-size:22px;
+transition:.3s;
+}
+
+/* 🔥 Hover احترافي */
+.social a:hover{
+transform:translateY(-5px) scale(1.2);
+filter:drop-shadow(0 5px 8px rgba(0,0,0,0.2));
+}
+
+.whatsapp{color:#25d366;}
+.facebook{color:#1877f2;}
+.instagram{color:#e1306c;}
+.tiktok{color:#000;}
+
+footer{
+text-align:center;
+padding:20px;
+background:white;
+margin-top:40px;
+}
+/* 📱 موبايل */
+@media (max-width: 768px){
+
+header{
+flex-direction: column;
+align-items: center;
+text-align: center;
+}
+
+nav{
+margin-top:10px;
+}
+
+.hero h1{
+font-size:32px;
+}
+
+.hero p{
+font-size:14px;
+}
+
+section{
+padding:40px 20px;
+}
+
+/* المنتجات */
+.products{
+grid-template-columns:1fr;
+}
+
+/* التيم */
+.team{
+grid-template-columns:1fr;
+}
+
+/* info boxes */
+.info{
+grid-template-columns:1fr;
+}
+
+}
+
+/* 📲 تابلت */
+@media (min-width:769px) and (max-width:1024px){
+
+.products{
+grid-template-columns:repeat(2,1fr);
+}
+
+.team{
+grid-template-columns:repeat(2,1fr);
+}
+
+.info{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<div class="logo">MOOD</div>
+<nav>
+<a href="#">Home</a>
+<a href="#products">Products</a>
+<a href="#about">About</a>
+<a href="#team">Team</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Wear Your Feelings</h1>
+<p>براند ستريت وير مصري بيعبر عنك</p>
+</section>
+
+<section id="products">
+<h2>🔥 Limited Drops</h2>
+
+<div class="products">
+
+<div class="card">
+<img src="WhatsApp Image 2026-04-07 at 8.08.23 PM.jpeg">
+<button onclick="order('T-shirt Black')">اطلب الآن</button>
+</div>
+
+<div class="card">
+<img src="WhatsApp Image 2026-04-07 at 8.07.52 PM.jpeg">
+<button onclick="order('Oversize Tee')">اطلب الآن</button>
+</div>
+
+<div class="card">
+<img src="WhatsApp Image 2026-04-07 at 8.07.54 PM.jpeg">
+<button onclick="order('Hoodie Premium')">اطلب الآن</button>
+</div>
+<div class="card">
+<img src="WhatsApp Image 2026-04-07 at 8.08.17 PM.jpeg">
+<button onclick="order('T-shirt Black')">اطلب الآن</button>
+</div>
+<div class="card">
+<img src="WhatsApp Image 2026-04-07 at 8.08.18 PM.jpeg">
+<button onclick="order('T-shirt Black')">اطلب الآن</button>
+</div>
+<div class="card">
+<img src="WhatsApp Image 2026-04-07 at 8.08.22 PM.jpeg">
+<button onclick="order('T-shirt Black')">اطلب الآن</button>
+</div>
+<div class="card">
+<img src="تعديل.jpeg">
+<button onclick="order('T-shirt Black')">اطلب الآن</button>
+</div>
+<div class="card">
+<img src="WhatsApp Image 2026-04-07 at 8.08.01 PM.jpeg">
+<button onclick="order('T-shirt Black')">اطلب الآن</button>
+</div>
+<div class="card">
+<img src="WhatsApp Image 2026-04-07 at 8.08.14 PM.jpeg">
+<button onclick="order('T-shirt Black')">اطلب الآن</button>
+</div>
+</div>
+</section>
+
+<section id="about">
+<h2>📌 عن المشروع</h2>
+
+<div class="info">
+
+<div class="box">
+<h3>الفكرة</h3>
+<p>براند ستريت وير يجمع بين الفن اليدوي المصري (Handmade) والجودة العالية بنظام Limited Drops.</p>
+</div>
+
+<div class="box">
+<h3>المشكلة</h3>
+<p>السوق مليان لبس مكرر (Mass Production) بدون هوية وجودة ضعيفة بأسعار عالية.</p>
+</div>
+
+<div class="box">
+<h3>الحل</h3>
+<p>تصاميم مميزة + خامات Premium تقيلة + طباعة DTF عالية الجودة.</p>
+</div>
+
+<div class="box">
+<h3>الميزة</h3>
+<p>جودة فاخرة بسعر أقل من المنافسين (500 جنيه فقط).</p>
+</div>
+
+<div class="box">
+<h3>المواصفات</h3>
+<p>قطن كومباكت 240 جرام + خياطة مزدوجة + طباعة تتحمل الغسيل.</p>
+</div>
+
+<div class="box">
+<h3>الشحن</h3>
+<p>القاهرة: 60 جنيه | المحافظات: 100 جنيه.</p>
+</div>
+
+<div class="box">
+<h3>استراتيجية البيع</h3>
+<p>Limited Drops كل شهر بعدد محدود لزيادة الطلب.</p>
+</div>
+
+<div class="box">
+<h3>الرؤية</h3>
+<p>أن نكون البراند رقم 1 في التعبير عن شخصية الجيل الجديد.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="team">
+<h2>👥 فريقنا</h2>
+
+<div class="team">
+<div class="member">محمد - Leader</div>
+<div class="member">مي - Financial & Production</div>
+<div class="member">رحمة - Marketing Lead</div>
+<div class="member">أسماء - Market Analyst</div>
+</div>
+
+</section>
+
+<section id="contact">
+<h2>📩 تواصل معنا</h2>
+
+<form onsubmit="sendMessage(event)">
+<input placeholder="الاسم" required>
+<input placeholder="الإيميل" required>
+<textarea placeholder="رسالتك"></textarea>
+<button class="submit">إرسال</button>
+</form>
+
+<div class="social">
+
+<a href="https://wa.me/201272050828" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+
+<a href="https://www.facebook.com/share/1be7TU6Zmx/" class="facebook"><i class="fab fa-facebook-f"></i></a>
+
+<a href="https://www.instagram.com/mood_brand01?igsh=cHVzN29vbzBzcTQ3" class="instagram"><i class="fab fa-instagram"></i></a>
+
+<a href="https://www.tiktok.com/@mood.brand4?_r=1&_t=ZS-95XDSrqrIYL" class="tiktok"><i class="fab fa-tiktok"></i></a>
+
+</div>
+
+</section>
+
+<footer>
+<p>© MOOD 2026</p>
+</footer>
+
+<script>
+function order(product){
+let msg = "عايز اطلب " + product;
+window.open("https://wa.me/201272050828?text=" + encodeURIComponent(msg));
+}
+
+function sendMessage(e){
+e.preventDefault();
+alert("تم إرسال الرسالة بنجاح");
+}
+</script>
+
+</body>
+</html>
